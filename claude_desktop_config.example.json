@@ -1,0 +1,20 @@
+{
+  "mcpServers": {
+    "c2-assistant-hr": {
+      "command": "python",
+      "args": ["/Users/ae/c2/c2/app/mcp_server.py"],
+      "env": {
+        "MCP_API_KEY": "test-hr-key-1",
+        "PYTHONPATH": "/Users/ae/c2/c2"
+      }
+    },
+    "c2-assistant-all": {
+      "command": "python",
+      "args": ["/Users/ae/c2/c2/app/mcp_server.py"],
+      "env": {
+        "MCP_API_KEY": "test-all-key-1",
+        "PYTHONPATH": "/Users/ae/c2/c2"
+      }
+    }
+  }
+}

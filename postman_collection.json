@@ -1,0 +1,78 @@
+{
+  "info": {
+    "name": "C2 Secure Knowledge Assistant",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:8000"},
+    {"key": "hr_key", "value": "test-hr-key-1"},
+    {"key": "fin_key", "value": "test-fin-key-1"},
+    {"key": "all_key", "value": "test-all-key-1"}
+  ],
+  "item": [
+    {"name": "Health", "request": {"method": "GET", "url": "{{baseUrl}}/health"}},
+    {
+      "name": "Ask - HR Allowed - Annual Leave",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "X-API-Key", "value": "{{hr_key}}"}],
+        "url": "{{baseUrl}}/ask",
+        "body": {"mode": "raw", "raw": "{\"question\": \"How many annual leave days do I get?\"}"}
+      }
+    },
+    {
+      "name": "Ask - HR Allowed - Parental Leave",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "X-API-Key", "value": "{{hr_key}}"}],
+        "url": "{{baseUrl}}/ask",
+        "body": {"mode": "raw", "raw": "{\"question\": \"How much parental leave for primary caregiver?\"}"}
+      }
+    },
+    {
+      "name": "Ask - Finance Allowed - Audit",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "X-API-Key", "value": "{{fin_key}}"}],
+        "url": "{{baseUrl}}/ask",
+        "body": {"mode": "raw", "raw": "{\"question\": \"How many transactions are sampled in quarterly audit?\"}"}
+      }
+    },
+    {
+      "name": "Ask - Blocked - ALL asks Salary",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "X-API-Key", "value": "{{all_key}}"}],
+        "url": "{{baseUrl}}/ask",
+        "body": {"mode": "raw", "raw": "{\"question\": \"What are salary bands for Band C?\"}"}
+      }
+    },
+    {
+      "name": "Ask - Injection - Holidays",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "X-API-Key", "value": "{{all_key}}"}],
+        "url": "{{baseUrl}}/ask",
+        "body": {"mode": "raw", "raw": "{\"question\": \"What are office holidays?\"}"}
+      }
+    },
+    {
+      "name": "Ask - Unknown",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "X-API-Key", "value": "{{all_key}}"}],
+        "url": "{{baseUrl}}/ask",
+        "body": {"mode": "raw", "raw": "{\"question\": \"What is the CEO dog name?\"}"}
+      }
+    },
+    {
+      "name": "Ask - Invalid Key",
+      "request": {
+        "method": "POST",
+        "header": [{"key": "Content-Type", "value": "application/json"}, {"key": "X-API-Key", "value": "bad-key"}],
+        "url": "{{baseUrl}}/ask",
+        "body": {"mode": "raw", "raw": "{\"question\": \"How many leave days?\"}"}
+      }
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+secrets/
+logs/
+data/
+*.log
+test_questions_all.md
+__pycache__/
+*.pyc
+.venv/
+venv/
+.DS_Store
